@@ -90,6 +90,10 @@ class TestProps3DEngine(unittest.TestCase):
         self.assertTrue(build_args.require_blender)
         self.assertTrue(render_args.require_blender)
 
+    def test_eevee_gpu_cli_passes_opengl_guardrail(self) -> None:
+        cli_text = (ENGINE_ROOT / "props_3d_engine" / "cli.py").read_text(encoding="utf-8")
+        self.assertIn('cmd += ["--gpu-backend", "opengl"]', cli_text)
+
 
 if __name__ == "__main__":
     unittest.main()

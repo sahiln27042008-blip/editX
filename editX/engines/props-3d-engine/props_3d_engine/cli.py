@@ -206,9 +206,10 @@ def render_scene(spec_path: str | Path, out_dir: str | Path, backend: str = "aut
         return manifest
 
     script = write_blender_render_script(spec, kit, out_dir, backend, half_fps, preview_lut)
-    cmd = [blender, "--background", "--python", str(script)]
+    cmd = [blender, "--background"]
     if backend == "eevee_gpu":
         cmd += ["--gpu-backend", "opengl"]
+    cmd += ["--python", str(script)]
     r = subprocess.run(cmd, capture_output=False)
     if r.returncode != 0:
         raise RuntimeError(f"Blender render failed with exit code {r.returncode}")
