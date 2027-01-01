@@ -1,0 +1,10 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "editx-camera"
+version = "0.1.0"
+description = "editX 2D/2.5D/3D camera motion physics engine"
+requires-python = ">=3.10"
+dependencies = ["numpy", "opencv-python"]

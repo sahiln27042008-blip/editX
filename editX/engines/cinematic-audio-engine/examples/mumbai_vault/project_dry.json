@@ -1,0 +1,29 @@
+{
+  "project": {
+    "name": "demo_30s_dry",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration": 30.0,
+    "seed": 42,
+    "export_stems": false,
+    "export_mp3": false
+  },
+  "dialogue": {
+    "asset": "assets/narration_demo_30s.wav",
+    "gain_db": 0.0,
+    "highpass_hz": 65.0,
+    "compression": { "enabled": false },
+    "deesser": { "enabled": false },
+    "pauses": [],
+    "sentences": []
+  },
+  "scenes": [
+    { "id": "scene_01_server_room", "start": 0.0, "end": 9.0, "ambience": null, "music": null },
+    { "id": "scene_02_rooftop_city", "start": 9.0, "end": 18.5, "ambience": null, "music": null },
+    { "id": "scene_03_office_reveal", "start": 18.5, "end": 30.0, "ambience": null, "music": null }
+  ],
+  "events": [],
+  "dynamic_eq": { "enabled": false },
+  "mid_side": { "enabled": true, "dialogue_width": 0.0, "master_width": 1.0 },
+  "mastering": { "enabled": false }
+}

@@ -1,0 +1,1 @@
+[0:v]lut3d=file='/working_dir/c_dbbf2635a499ff69/engines/lookdev-engine/out_postfx_t4/kodak_2383_doc.cube':interp=tetrahedral,vignette=angle=0.393[graded];[graded][1:v]overlay=format=auto[comp];[comp]noise=c0s=1:c0f=t+u[vout]

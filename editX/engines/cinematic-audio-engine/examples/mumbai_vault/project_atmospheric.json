@@ -1,0 +1,151 @@
+{
+  "project": {
+    "name": "demo_30s_atmospheric",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration": 30.0,
+    "seed": 42,
+    "export_stems": true,
+    "export_mp3": false
+  },
+  "dialogue": {
+    "asset": "assets/narration_demo_30s.wav",
+    "gain_db": 0.0,
+    "highpass_hz": 75.0,
+    "compression": {
+      "enabled": true,
+      "threshold_db": -20.0,
+      "ratio": 2.1,
+      "attack_ms": 18.0,
+      "release_ms": 165.0,
+      "makeup_db": 1.5
+    },
+    "deesser": {
+      "enabled": true,
+      "freq_low_hz": 5500.0,
+      "freq_high_hz": 9500.0,
+      "threshold_db": -28.0,
+      "max_reduction_db": 4.0
+    },
+    "pauses": [],
+    "sentences": []
+  },
+  "scenes": [
+    {
+      "id": "scene_01_server_room",
+      "start": 0.0,
+      "end": 9.0,
+      "ambience": {
+        "procedural": "server_room",
+        "gain_db": -26.0,
+        "transition": "hard_cut",
+        "stereo_width": 1.25,
+        "hum_hz": 50.0,
+        "seed": 101
+      },
+      "music": null
+    },
+    {
+      "id": "scene_02_rooftop_city",
+      "start": 9.0,
+      "end": 18.5,
+      "ambience": {
+        "procedural": "rooftop_wind",
+        "gain_db": -25.0,
+        "transition": "hard_cut",
+        "stereo_width": 1.35,
+        "seed": 202
+      },
+      "music": null
+    },
+    {
+      "id": "scene_03_office_reveal",
+      "start": 18.5,
+      "end": 30.0,
+      "ambience": {
+        "procedural": "office_ventilation",
+        "gain_db": -28.0,
+        "transition": "hard_cut",
+        "stereo_width": 1.2,
+        "hum_hz": 50.0,
+        "seed": 303
+      },
+      "music": null
+    }
+  ],
+  "events": [
+    {
+      "type": "foley",
+      "procedural": "mechanical_move",
+      "time": 6.3,
+      "duration": 0.75,
+      "gain_db": -20.0,
+      "lowpass_hz": 4200.0,
+      "pan": -0.35,
+      "scene_id": "scene_01_server_room"
+    },
+    {
+      "type": "foley",
+      "procedural": "wind_sweep",
+      "time": 9.05,
+      "duration": 1.2,
+      "gain_db": -23.0,
+      "lowpass_hz": 2600.0,
+      "pan": 0.25,
+      "scene_id": "scene_02_rooftop_city"
+    },
+    {
+      "type": "foley",
+      "procedural": "relay_click",
+      "time": 11.4,
+      "gain_db": -16.0,
+      "lowpass_hz": 8500.0,
+      "transient_boost": 0.4,
+      "pan": 0.3,
+      "scene_id": "scene_02_rooftop_city"
+    },
+    {
+      "type": "foley",
+      "procedural": "switch_toggle",
+      "time": 12.6,
+      "gain_db": -19.0,
+      "lowpass_hz": 7800.0,
+      "pan": -0.25,
+      "scene_id": "scene_02_rooftop_city"
+    },
+    {
+      "type": "foley",
+      "procedural": "paper_slide",
+      "time": 18.6,
+      "duration": 0.45,
+      "gain_db": -18.0,
+      "lowpass_hz": 9000.0,
+      "pan": -0.4,
+      "scene_id": "scene_03_office_reveal"
+    },
+    {
+      "type": "foley",
+      "procedural": "soft_impact",
+      "time": 21.1,
+      "duration": 0.55,
+      "gain_db": -17.0,
+      "lowpass_hz": 1200.0,
+      "pan": 0.0,
+      "scene_id": "scene_03_office_reveal"
+    }
+  ],
+  "dynamic_eq": {
+    "enabled": true,
+    "freq_low_hz": 1500.0,
+    "freq_high_hz": 4500.0,
+    "max_attenuation_db": 2.5,
+    "apply_to_ambience": true
+  },
+  "mid_side": {
+    "enabled": true,
+    "dialogue_width": 0.0,
+    "ambience_width": 1.25,
+    "master_width": 1.0
+  },
+  "mastering": { "enabled": false }
+}

@@ -1,0 +1,54 @@
+{
+  "project_id": "demo_tier2_lyria_test",
+  "seed": 42,
+  "duration_ms": 12000,
+  "sample_rate": 48000,
+  "ambience": [
+    {
+      "start_ms": 0,
+      "end_ms": 6200,
+      "bed": "lyria_dark_drone",
+      "gain_db": -22.0,
+      "crossfade_ms": 1800,
+      "acoustic_profile": "concrete_hall"
+    },
+    {
+      "start_ms": 6200,
+      "end_ms": 12000,
+      "bed": "server_room",
+      "gain_db": -25.0,
+      "crossfade_ms": 1800,
+      "acoustic_profile": "metallic_tunnel"
+    }
+  ],
+  "silence_windows": [
+    {
+      "start_ms": 8150,
+      "end_ms": 8380,
+      "depth_db": -36.0,
+      "fade_ms": 18.0,
+      "reason": "dramatic_pause_before_heartbeat"
+    }
+  ],
+  "events": [
+    { "id": "ev_open_hit", "type": "camera.zoom_hit", "time_ms": 150, "intensity": 3, "distance": "mid" },
+    { "id": "ev_riser_1", "type": "reveal.tension", "time_ms": 2400, "intensity": 4, "pre_roll_ms": 950, "distance": "far" },
+    { "id": "ev_whip_1", "type": "transition.whip", "time_ms": 2400, "intensity": 4, "direction": "left_to_right", "distance": "near" },
+    { "id": "ev_impact_big", "type": "camera.impact", "time_ms": 2400, "intensity": 5, "distance": "mid" },
+
+    { "id": "ev_text_1", "type": "text.reveal", "time_ms": 3400, "intensity": 2, "distance": "near" },
+    { "id": "ev_tick_1", "type": "text.tick", "time_ms": 3600, "intensity": 1, "distance": "near" },
+    { "id": "ev_tick_spam", "type": "text.tick", "time_ms": 3620, "intensity": 1, "distance": "near" },
+    { "id": "ev_tick_2", "type": "text.tick", "time_ms": 3700, "intensity": 1, "distance": "near" },
+    { "id": "ev_tick_3", "type": "text.tick", "time_ms": 3800, "intensity": 2, "distance": "near" },
+
+    { "id": "ev_highlight", "type": "graphic.highlighter", "time_ms": 4800, "intensity": 3, "direction": "left_to_right", "distance": "near" },
+    { "id": "ev_redact", "type": "graphic.redaction", "time_ms": 5600, "intensity": 4, "distance": "mid" },
+
+    { "id": "ev_glitch_cut", "type": "transition.glitch", "time_ms": 6000, "intensity": 4, "distance": "mid" },
+    { "id": "ev_whip_back", "type": "transition.whip", "time_ms": 7400, "intensity": 3, "direction": "right_to_left", "distance": "far" },
+    { "id": "ev_heartbeat", "type": "reveal.heartbeat", "time_ms": 8400, "intensity": 3, "distance": "near" },
+    { "id": "ev_riser_end", "type": "reveal.tension", "time_ms": 10200, "intensity": 5, "pre_roll_ms": 1100, "distance": "far" },
+    { "id": "ev_impact_end", "type": "camera.impact", "time_ms": 10200, "intensity": 5, "distance": "mid" }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "manifest_version": "1.0",
+  "project": "mumbai_vault_30s_experiment",
+  "assets": [
+    {
+      "filename": "assets/narration_demo_30s.wav",
+      "category": "dialogue",
+      "source": "Built-in speech synthesis demonstration voice (Charon, en-US) — placeholder demonstration narration; engine accepts any external WAV/TTS",
+      "licence": "Original demonstration fixture generated for this experiment",
+      "commercial_use": "Replace with user's own voice recording or commercially licensed TTS before commercial distribution",
+      "attribution_required": false
+    },
+    {
+      "filename": "procedural:server_room",
+      "category": "ambience",
+      "source": "Original procedural generator (cinematic_audio.generators.generate_room_tone, seed=101, 50 Hz Indian mains hum)",
+      "licence": "Original procedural output (CC0 / unrestricted)",
+      "commercial_use": true,
+      "attribution_required": false
+    },
+    {
+      "filename": "procedural:rooftop_wind",
+      "category": "ambience",
+      "source": "Original procedural generator (cinematic_audio.generators.generate_room_tone, seed=202, no electrical hum)",
+      "licence": "Original procedural output (CC0 / unrestricted)",
+      "commercial_use": true,
+      "attribution_required": false
+    },
+    {
+      "filename": "procedural:office_ventilation",
+      "category": "ambience",
+      "source": "Original procedural generator (cinematic_audio.generators.generate_room_tone, seed=303, 50 Hz ballast)",
+      "licence": "Original procedural output (CC0 / unrestricted)",
+      "commercial_use": true,
+      "attribution_required": false
+    },
+    {
+      "filename": "procedural:mechanical_move,wind_sweep,relay_click,switch_toggle,paper_slide,soft_impact",
+      "category": "foley",
+      "source": "Original procedural micro-foley synthesizer (cinematic_audio.generators.generate_foley, fixed seeds)",
+      "licence": "Original procedural output (CC0 / unrestricted)",
+      "commercial_use": true,
+      "attribution_required": false
+    },
+    {
+      "filename": "procedural:drone,pulse,motif,air_texture,sub_bass",
+      "category": "music_stems",
+      "source": "Original procedural D-minor multistem music & 45 Hz sub-bass generator (cinematic_audio.generators)",
+      "licence": "Original procedural output (CC0 / unrestricted)",
+      "commercial_use": true,
+      "attribution_required": false
+    }
+  ]
+}

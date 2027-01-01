@@ -1,0 +1,19 @@
+{
+  "version": "5.0.0",
+  "project_id": "demo_tier4_theatrical",
+  "delivery_profile": "broadcast_film",
+  "passed": true,
+  "metrics": {
+    "sfx_peak_dbfs": -2.49,
+    "sfx_rms_dbfs": -27.47,
+    "ambience_peak_dbfs": -23.29,
+    "crest_db": 24.98,
+    "sub_mono_correlation": 0.9993,
+    "consecutive_asset_repeats": 0,
+    "dead_tail_ms": 28.2,
+    "placed_cues": 9,
+    "suppressed_events": 2
+  },
+  "issues": [],
+  "patches": []
+}

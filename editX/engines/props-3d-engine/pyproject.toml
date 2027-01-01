@@ -1,0 +1,9 @@
+[project]
+name = "props-3d-engine"
+version = "1.0.0"
+description = "editX deterministic Blender 3D stage engine"
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2", "numpy", "Pillow"]
+
+[project.scripts]
+props-3d-engine = "props_3d_engine.cli:main"

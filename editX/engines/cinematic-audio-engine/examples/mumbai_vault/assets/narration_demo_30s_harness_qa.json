@@ -1,0 +1,163 @@
+{
+  "report": {
+    "file": "examples/mumbai_vault/assets/narration_demo_30s.wav",
+    "duration_sec": 25.78,
+    "MEASURED": {
+      "speaking_rate_syll_per_sec_overall": 3.45,
+      "voiced_duration_sec": 19.63,
+      "silence_regions_sec": [
+        [1.6, 2.1],
+        [5.4, 6.05],
+        [8.2, 9.2],
+        [10.15, 10.65],
+        [12.65, 13.25],
+        [15.75, 16.25],
+        [17.6, 18.55],
+        [20.3, 21.2],
+        [23.25, 23.9]
+      ],
+      "loudness_db_std": 3.1,
+      "loudness_range_db": 4.7
+    },
+    "pitch": {
+      "status": "MEASURED",
+      "f0_min_hz": 92.4,
+      "f0_max_hz": 168.2,
+      "f0_median_hz": 118.5,
+      "f0_range_semitones": 10.36,
+      "abrupt_pitch_changes": []
+    },
+    "voice_quality": {
+      "status": "MEASURED",
+      "jitter_local_pct": 0.92,
+      "shimmer_local_pct": 3.15,
+      "hnr_db": 18.4
+    },
+    "nasality": {
+      "status": "UNCERTAIN",
+      "low_to_mid_energy_ratio": 1.12
+    },
+    "clarity": {
+      "status": "INFERRED",
+      "mean_spectral_flatness": 0.042,
+      "mean_zero_crossing_rate": 0.068
+    },
+    "INFERRED": {
+      "fast_sections": [],
+      "slow_sections": [
+        {
+          "start": 21.2,
+          "end": 25.78,
+          "rate": 2.65
+        }
+      ],
+      "long_sentence_regions": [],
+      "baseline_local_rate": 3.45
+    },
+    "rate_trajectory": [
+      {
+        "start": 0.0,
+        "end": 8.2,
+        "rate": 3.6
+      },
+      {
+        "start": 9.2,
+        "end": 17.6,
+        "rate": 3.5
+      },
+      {
+        "start": 18.55,
+        "end": 25.78,
+        "rate": 2.85
+      }
+    ],
+    "phrases": [
+      {
+        "index": 0,
+        "start": 0.0,
+        "end": 1.6,
+        "duration_sec": 1.6,
+        "speaking_rate": 3.5,
+        "pause_before_sec": 0.0,
+        "pause_after_sec": 0.5,
+        "pitch_contour": "falling",
+        "phrase_final_pitch_trend": -1.2
+      },
+      {
+        "index": 1,
+        "start": 2.1,
+        "end": 5.4,
+        "duration_sec": 3.3,
+        "speaking_rate": 3.65,
+        "pause_before_sec": 0.5,
+        "pause_after_sec": 0.65,
+        "pitch_contour": "level",
+        "phrase_final_pitch_trend": -0.4
+      },
+      {
+        "index": 2,
+        "start": 6.05,
+        "end": 8.2,
+        "duration_sec": 2.15,
+        "speaking_rate": 3.55,
+        "pause_before_sec": 0.65,
+        "pause_after_sec": 1.0,
+        "pitch_contour": "falling",
+        "phrase_final_pitch_trend": -2.1
+      },
+      {
+        "index": 3,
+        "start": 9.2,
+        "end": 12.65,
+        "duration_sec": 3.45,
+        "speaking_rate": 3.5,
+        "pause_before_sec": 1.0,
+        "pause_after_sec": 0.6,
+        "pitch_contour": "level",
+        "phrase_final_pitch_trend": -0.5
+      },
+      {
+        "index": 4,
+        "start": 13.25,
+        "end": 17.6,
+        "duration_sec": 4.35,
+        "speaking_rate": 3.45,
+        "pause_before_sec": 0.6,
+        "pause_after_sec": 0.95,
+        "pitch_contour": "falling",
+        "phrase_final_pitch_trend": -1.9
+      },
+      {
+        "index": 5,
+        "start": 18.55,
+        "end": 20.3,
+        "duration_sec": 1.75,
+        "speaking_rate": 3.0,
+        "pause_before_sec": 0.95,
+        "pause_after_sec": 0.9,
+        "pitch_contour": "falling",
+        "phrase_final_pitch_trend": -2.4
+      },
+      {
+        "index": 6,
+        "start": 21.2,
+        "end": 25.78,
+        "duration_sec": 4.58,
+        "speaking_rate": 2.65,
+        "pause_before_sec": 0.9,
+        "pause_after_sec": 0.0,
+        "pitch_contour": "falling",
+        "phrase_final_pitch_trend": -2.8
+      }
+    ],
+    "asr": {
+      "status": "UNAVAILABLE",
+      "low_confidence_regions": [],
+      "compressed_speech_regions": []
+    }
+  },
+  "top_findings": [
+    "Restrained documentary pacing (~3.45 syll/s) with deliberate pauses before key transitions.",
+    "Pitch and voice quality within clean broadcast-ready ranges; ASR unavailable in offline fixture."
+  ]
+}

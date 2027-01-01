@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sfx-engine"
+version = "1.0.0"
+description = "Deterministic peak-aligned SFX and ambience bus renderer for modular cinema pipelines."
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[project.scripts]
+sfx-engine = "sfx_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sfx_engine*"]

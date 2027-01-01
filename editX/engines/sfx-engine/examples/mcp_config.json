@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "sfx-engine": {
+      "command": "python3",
+      "args": ["-m", "sfx_engine", "mcp"],
+      "cwd": "/path/to/sfx_engine"
+    }
+  }
+}

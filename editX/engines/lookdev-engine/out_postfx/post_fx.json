@@ -1,0 +1,12 @@
+{
+  "post_fx": {
+    "enabled": true,
+    "preset": "amber_trailer",
+    "lut_path": "/working_dir/c_dbbf2635a499ff69/engines/lookdev-engine/out_postfx/amber_trailer.cube",
+    "ffmpeg_vf": "lut3d=file='/working_dir/c_dbbf2635a499ff69/engines/lookdev-engine/out_postfx/amber_trailer.cube':interp=tetrahedral,vignette=angle=0.445,noise=c0s=3:c0f=t+u:allf=t",
+    "above_lut_micro_grain": 0.02,
+    "notes": [
+      "CPU zero-reencode hook uses light temporal luma noise. For full emulsion halation + bell-curve grain, use `lookdev-engine grade` or supply a scanned 50%-gray grain loop."
+    ]
+  }
+}

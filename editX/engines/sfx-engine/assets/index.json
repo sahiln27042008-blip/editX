@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "notes": "Drop curated WAVs into assets/wav/<category>/*.wav and run `python -m sfx_engine index --wav-dir assets/wav --out assets/index.json`. Missing categories automatically fall back to procedural DSP generators.",
+  "assets": []
+}

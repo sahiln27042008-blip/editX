@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "editx-vision-director"
+version = "0.5.0"
+description = "Tier-4 Film & Documentary Editorial Director, spatial perception, dense semantic clip-matching, active-speaker auto-reframing, and OCR-verified visual-QA engine for editX."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = [
+    "opencv-python-headless>=4.8.0",
+    "numpy>=1.24.0",
+    "pillow>=10.0.0",
+    "scipy>=1.11.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+vision = [
+    "ultralytics>=8.2.0",
+    "onnxruntime>=1.17.0",
+]
+semantic = [
+    "open-clip-torch>=2.24.0",
+    "torch>=2.1.0",
+]
+ocr = [
+    "easyocr>=1.7.1",
+]
+scenes = [
+    "scenedetect>=0.6.2",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+vision-director = "vision_director.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vision_director*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

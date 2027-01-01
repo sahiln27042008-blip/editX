@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "emotional_state": "controlled_tension",
+  "intensity": 0.42,
+  "delivery_style": "restrained_investigative",
+  "phrase_emphasis": [
+    {
+      "phrase": "one cooling fan slowed down",
+      "start_sec": 6.02,
+      "end_sec": 8.22,
+      "emphasis_level": 0.65,
+      "note": "Lower pitch slightly and let air carry the drop in RPM."
+    },
+    {
+      "phrase": "400 million rupees",
+      "start_sec": 12.7,
+      "end_sec": 15.81,
+      "emphasis_level": 0.72,
+      "note": "Understated weight; avoid YouTube-style punch."
+    },
+    {
+      "phrase": "still sitting at his desk",
+      "start_sec": 23.33,
+      "end_sec": 25.78,
+      "emphasis_level": 0.85,
+      "note": "Cold close; zero melodic lift at the final period."
+    }
+  ],
+  "deliberate_pauses": [
+    {
+      "at_sec": 8.22,
+      "duration_sec": 0.96,
+      "position": "after",
+      "reason": "Let the cooling fan anomaly register before shifting 12 blocks away."
+    },
+    {
+      "at_sec": 20.35,
+      "duration_sec": 0.83,
+      "position": "after",
+      "reason": "Pre-reveal silence before exposing the insider."
+    }
+  ],
+  "reveal_positions": [
+    {
+      "at_sec": 18.53,
+      "label": "security_logs_blank",
+      "music_dropout": true,
+      "tension_note": "Strip melodic motif and pulse; leave room tone only."
+    },
+    {
+      "at_sec": 21.18,
+      "label": "insider_at_desk_reveal",
+      "music_dropout": false,
+      "tension_note": "Hold sub-bass tension under final line."
+    }
+  ],
+  "narrative_tension_trajectory": [
+    {"time_sec": 0.0, "tension": 0.25, "label": "establish_quiet_room"},
+    {"time_sec": 8.22, "tension": 0.45, "label": "anomaly_introduced"},
+    {"time_sec": 13.18, "tension": 0.65, "label": "money_movement"},
+    {"time_sec": 20.35, "tension": 0.88, "label": "pre_reveal_dropout"},
+    {"time_sec": 25.78, "tension": 0.92, "label": "cold_closing_twist"}
+  ]
+}

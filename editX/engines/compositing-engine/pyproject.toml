@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compositing-engine"
+version = "0.1.0"
+description = "Production VFX compositing, matting, depth, and 2.5D relighting engine for the editX modular cinema monorepo."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "opencv-python-headless>=4.8.0",
+    "Pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+onnx = [
+    "onnxruntime>=1.16.0",
+]
+rembg = [
+    "onnxruntime>=1.16.0",
+    "rembg>=2.0.50",
+]
+gpu = [
+    "torch>=2.1.0",
+    "torchvision>=0.16.0",
+    "onnxruntime-gpu>=1.16.0",
+]
+dev = [
+    "pytest>=7.4.0",
+]
+
+[project.scripts]
+compositing-engine = "compositing_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

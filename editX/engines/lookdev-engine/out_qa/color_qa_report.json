@@ -1,0 +1,187 @@
+{
+  "status": "PASS",
+  "flags": [],
+  "summary": {
+    "samples": 12,
+    "crushed_blacks_pct": 0.0,
+    "blown_whites_pct": 0.0,
+    "out_of_gamut_pct": 0.0,
+    "mean_luma": 0.3245,
+    "skin_coverage_pct": 19.053,
+    "skin_hue_drift_deg": 1.674,
+    "mean_cut_delta_e": 0.026,
+    "max_cut_delta_e": 0.043
+  },
+  "frames": [
+    {
+      "crushed_blacks_pct": 0.0,
+      "blown_whites_pct": 0.0,
+      "out_of_gamut_pct": 0.0,
+      "mean_luma": 0.3246,
+      "skin_coverage_pct": 19.076,
+      "skin_hue_drift_deg": 1.674,
+      "mean_lab": [
+        35.168,
+        -0.185,
+        -9.075
+      ],
+      "sample_index": 0
+    },
+    {
+      "crushed_blacks_pct": 0.0,
+      "blown_whites_pct": 0.0,
+      "out_of_gamut_pct": 0.0,
+      "mean_luma": 0.3247,
+      "skin_coverage_pct": 19.061,
+      "skin_hue_drift_deg": 1.674,
+      "mean_lab": [
+        35.174,
+        -0.185,
+        -9.068
+      ],
+      "sample_index": 1
+    },
+    {
+      "crushed_blacks_pct": 0.0,
+      "blown_whites_pct": 0.0,
+      "out_of_gamut_pct": 0.0,
+      "mean_luma": 0.3246,
+      "skin_coverage_pct": 19.062,
+      "skin_hue_drift_deg": 1.674,
+      "mean_lab": [
+        35.166,
+        -0.213,
+        -9.051
+      ],
+      "sample_index": 2
+    },
+    {
+      "crushed_blacks_pct": 0.0,
+      "blown_whites_pct": 0.0,
+      "out_of_gamut_pct": 0.0,
+      "mean_luma": 0.3246,
+      "skin_coverage_pct": 19.062,
+      "skin_hue_drift_deg": 1.674,
+      "mean_lab": [
+        35.155,
+        -0.18,
+        -9.056
+      ],
+      "sample_index": 3
+    },
+    {
+      "crushed_blacks_pct": 0.0,
+      "blown_whites_pct": 0.0,
+      "out_of_gamut_pct": 0.0,
+      "mean_luma": 0.3246,
+      "skin_coverage_pct": 19.028,
+      "skin_hue_drift_deg": 1.674,
+      "mean_lab": [
+        35.161,
+        -0.2,
+        -9.031
+      ],
+      "sample_index": 4
+    },
+    {
+      "crushed_blacks_pct": 0.0,
+      "blown_whites_pct": 0.0,
+      "out_of_gamut_pct": 0.0,
+      "mean_luma": 0.3245,
+      "skin_coverage_pct": 19.034,
+      "skin_hue_drift_deg": 1.674,
+      "mean_lab": [
+        35.152,
+        -0.171,
+        -9.042
+      ],
+      "sample_index": 5
+    },
+    {
+      "crushed_blacks_pct": 0.0,
+      "blown_whites_pct": 0.0,
+      "out_of_gamut_pct": 0.0,
+      "mean_luma": 0.3246,
+      "skin_coverage_pct": 19.061,
+      "skin_hue_drift_deg": 1.674,
+      "mean_lab": [
+        35.156,
+        -0.198,
+        -9.029
+      ],
+      "sample_index": 6
+    },
+    {
+      "crushed_blacks_pct": 0.0,
+      "blown_whites_pct": 0.0,
+      "out_of_gamut_pct": 0.0,
+      "mean_luma": 0.3245,
+      "skin_coverage_pct": 19.052,
+      "skin_hue_drift_deg": 1.674,
+      "mean_lab": [
+        35.153,
+        -0.206,
+        -9.023
+      ],
+      "sample_index": 7
+    },
+    {
+      "crushed_blacks_pct": 0.0,
+      "blown_whites_pct": 0.0,
+      "out_of_gamut_pct": 0.0,
+      "mean_luma": 0.3245,
+      "skin_coverage_pct": 19.062,
+      "skin_hue_drift_deg": 1.674,
+      "mean_lab": [
+        35.144,
+        -0.172,
+        -9.047
+      ],
+      "sample_index": 8
+    },
+    {
+      "crushed_blacks_pct": 0.0,
+      "blown_whites_pct": 0.0,
+      "out_of_gamut_pct": 0.0,
+      "mean_luma": 0.3243,
+      "skin_coverage_pct": 19.04,
+      "skin_hue_drift_deg": 1.674,
+      "mean_lab": [
+        35.131,
+        -0.166,
+        -9.059
+      ],
+      "sample_index": 9
+    },
+    {
+      "crushed_blacks_pct": 0.0,
+      "blown_whites_pct": 0.0,
+      "out_of_gamut_pct": 0.0,
+      "mean_luma": 0.3243,
+      "skin_coverage_pct": 19.038,
+      "skin_hue_drift_deg": 1.674,
+      "mean_lab": [
+        35.126,
+        -0.181,
+        -9.041
+      ],
+      "sample_index": 10
+    },
+    {
+      "crushed_blacks_pct": 0.0,
+      "blown_whites_pct": 0.0,
+      "out_of_gamut_pct": 0.0,
+      "mean_luma": 0.3242,
+      "skin_coverage_pct": 19.061,
+      "skin_hue_drift_deg": 1.674,
+      "mean_lab": [
+        35.117,
+        -0.19,
+        -9.058
+      ],
+      "sample_index": 11
+    }
+  ],
+  "graded_video": "out_qa/graded_sample.mp4",
+  "before_video": "out_qa/raw_sample.mp4"
+}

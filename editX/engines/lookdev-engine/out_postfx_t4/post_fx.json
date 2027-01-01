@@ -1,0 +1,13 @@
+{
+  "post_fx": {
+    "enabled": true,
+    "preset": "kodak_2383_doc",
+    "lut_path": "/working_dir/c_dbbf2635a499ff69/engines/lookdev-engine/out_postfx_t4/kodak_2383_doc.cube",
+    "ffmpeg_vf": "lut3d=file='/working_dir/c_dbbf2635a499ff69/engines/lookdev-engine/out_postfx_t4/kodak_2383_doc.cube':interp=tetrahedral,vignette=angle=0.393",
+    "above_lut_micro_grain": 0.02,
+    "notes": [
+      "Tier 4 real grain plate wired at assets/grain_16mm_loop.mp4 via softlight blend (use `tier4_filter_complex` in orchestrator to bypass FFmpeg noise=)."
+    ],
+    "tier4_filter_complex": "[0:v]lut3d=file='/working_dir/c_dbbf2635a499ff69/engines/lookdev-engine/out_postfx_t4/kodak_2383_doc.cube':interp=tetrahedral,vignette=angle=0.393,format=gbrp[base];[1:v][base]scale2ref[graw][bref];[graw]format=gbrp[grain];[bref][grain]blend=all_mode=softlight:all_opacity=0.180:shortest=1,format=yuv420p[vout]"
+  }
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "scene_01_dossier",
+    "durationInFrames": 120,
+    "backgroundColor": "#0B0B0C",
+    "layout": {
+      "template": "dossier_tabletop",
+      "hasSecondaryDocument": true,
+      "primaryRotationDeg": -2.0,
+      "secondaryRotationDeg": 2.4,
+      "showLowerThird": true,
+      "showCaption": false
+    },
+    "lowerThird": {
+      "title": "Internal Supply Memo",
+      "subtitle": "Filed Q4 — Unredacted Draft",
+      "accentColor": "#FFD835"
+    },
+    "transitionIn": {
+      "type": "flash_hit",
+      "durationInFrames": 4,
+      "color": "#FFFFFF",
+      "peakOpacity": 0.9
+    },
+    "transitionOut": {
+      "type": "j_l_cut",
+      "durationInFrames": 0,
+      "audioTailFrames": 18
+    },
+    "primitives": [
+      {
+        "id": "hl_clause",
+        "kind": "highlighter_wipe",
+        "normalized": true,
+        "rect": { "x": 0.14, "y": 0.36, "width": 0.28, "height": 0.045 },
+        "color": "#FFD835",
+        "timing": { "startFrame": 12, "inFrames": 20, "outFrames": 0 },
+        "cueTag": "marker_swipe"
+      },
+      {
+        "id": "redact_name",
+        "kind": "redaction_bar",
+        "normalized": true,
+        "rect": { "x": 0.56, "y": 0.28, "width": 0.24, "height": 0.05 },
+        "mode": "cover_then_reveal",
+        "revealAt": 0.55,
+        "stampLabel": "CLASSIFIED",
+        "timing": { "startFrame": 24, "inFrames": 60 },
+        "cueTag": "stamp_hit"
+      },
+      {
+        "id": "arrow_link",
+        "kind": "connector_arrow",
+        "normalized": true,
+        "from": { "x": 0.42, "y": 0.38 },
+        "to": { "x": 0.56, "y": 0.31 },
+        "routing": "curved",
+        "label": "MATCH",
+        "timing": { "startFrame": 40, "inFrames": 24 }
+      }
+    ]
+  },
+  {
+    "id": "scene_02_chart_hero",
+    "durationInFrames": 120,
+    "backgroundColor": "#07090B",
+    "layout": {
+      "template": "chart_hero",
+      "showHeader": true,
+      "showCitation": true,
+      "showHud": true
+    },
+    "citationText": "SOURCE: INTERNAL BENCHMARK AUDIT (2026)",
+    "transitionIn": {
+      "type": "whip_wipe",
+      "durationInFrames": 10,
+      "direction": "left",
+      "edgeColor": "#FFD835"
+    },
+    "primitives": [
+      {
+        "id": "hud_frame",
+        "kind": "chamfered_hud_box",
+        "normalized": true,
+        "rect": { "x": 0.08, "y": 0.22, "width": 0.84, "height": 0.58 },
+        "label": "BOTTLENECK TELEMETRY",
+        "strokeColor": "#FFD835",
+        "timing": { "startFrame": 6, "inFrames": 24 }
+      },
+      {
+        "id": "kpi_count",
+        "kind": "number_counter",
+        "normalized": true,
+        "position": { "x": 0.14, "y": 0.42 },
+        "from": 0,
+        "to": 4180,
+        "prefix": "$",
+        "suffix": "M",
+        "label": "EXPOSURE WINDOW",
+        "timing": { "startFrame": 18, "inFrames": 42 },
+        "cueTag": "counter_land"
+      },
+      {
+        "id": "cap_meter",
+        "kind": "progress_meter",
+        "variant": "linear",
+        "normalized": true,
+        "rect": { "x": 0.14, "y": 0.62, "width": 0.36, "height": 0.08 },
+        "value": 87,
+        "maxValue": 100,
+        "threshold": 75,
+        "label": "CAPACITY UTILIZATION",
+        "timing": { "startFrame": 28, "inFrames": 36 }
+      },
+      {
+        "id": "event_timeline",
+        "kind": "timeline_bar",
+        "orientation": "horizontal",
+        "normalized": true,
+        "rect": { "x": 0.56, "y": 0.50, "width": 0.32, "height": 0.12 },
+        "milestones": [
+          { "position": 0.1, "date": "2023", "label": "Pilot" },
+          { "position": 0.5, "date": "2025", "label": "Scale" },
+          { "position": 0.9, "date": "2026", "label": "Choke", "highlight": true }
+        ],
+        "timing": { "startFrame": 34, "inFrames": 48 }
+      }
+    ]
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "step": 1,
+  "scope": "script_and_audio_plan_only",
+  "source_video": "C:/Users/dell/Desktop/editx/bugatti_chiron_editx_15s.mp4",
+  "source_probe": {
+    "resolution": [1080, 1920],
+    "fps": 30.0,
+    "duration_sec": 15.0,
+    "nb_frames": 450,
+    "audio": "aac 48000Hz stereo",
+    "color_metadata": "missing (needs explicit bt709 on output)"
+  },
+  "creative_brief": "Bugatti Chiron 15s vertical cinema spot — 0-400-0 km/h in 41.96s",
+  "vo_script_beats": [
+    {
+      "id": "vo_01",
+      "window_sec": [0.3, 3.0],
+      "shot_ref": "front_head_on_highway",
+      "line": "Born in Molsheim. Built to break physics."
+    },
+    {
+      "id": "vo_02",
+      "window_sec": [3.3, 5.2],
+      "shot_ref": "rear_highway_pullaway",
+      "line": "Fifteen hundred horsepower. Quad-turbo W16."
+    },
+    {
+      "id": "vo_03",
+      "window_sec": [6.5, 9.2],
+      "shot_ref": "front_3q_and_speedo_100_150",
+      "line": "Zero to four hundred — and back to zero."
+    },
+    {
+      "id": "vo_04",
+      "window_sec": [11.6, 14.5],
+      "shot_ref": "top_down_and_end_card",
+      "line": "Forty-one point nine six seconds. Chiron."
+    }
+  ],
+  "audio_plan_for_step_2": {
+    "target_lufs": -14.0,
+    "true_peak_db": -1.0,
+    "foley_beds": [
+      {
+        "id": "w16_hero_rumble",
+        "kind": "engine_v12_w16_rumble",
+        "start_ms": 0.0,
+        "end_ms": 15000.0,
+        "gain_db": -10.0,
+        "automation": [
+          { "time_ms": 0.0, "gain_db": -12.0, "pitch_semitones": -3.0 },
+          { "time_ms": 4500.0, "gain_db": -6.0, "pitch_semitones": 1.0 },
+          { "time_ms": 9500.0, "gain_db": -2.0, "pitch_semitones": 5.0 },
+          { "time_ms": 12200.0, "gain_db": -7.0, "pitch_semitones": 2.0 },
+          { "time_ms": 15000.0, "gain_db": -18.0, "pitch_semitones": -4.0 }
+        ]
+      },
+      {
+        "id": "highway_pass_01",
+        "kind": "highway_passby_doppler",
+        "start_ms": 6200.0,
+        "end_ms": 8800.0,
+        "gain_db": -9.0
+      }
+    ],
+    "sfx_cue_intents": [
+      { "time_ms": 300, "type": "camera.impact", "reason": "Opening Chiron reveal" },
+      { "time_ms": 3300, "type": "transition.whip", "reason": "Cut to rear tracking shot" },
+      { "time_ms": 8300, "type": "reveal.tension", "reason": "Speedometer climb 100->400" },
+      { "time_ms": 11700, "type": "camera.impact", "reason": "Top-down 41.96s reveal" },
+      { "time_ms": 13300, "type": "sub_impact", "reason": "End card lock" }
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "project": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_bars": {
+      "ratio": 2.39,
+      "color": "black"
+    },
+    "output_path": "out/final_cut.mp4",
+    "codec": "h264_nvenc"
+  },
+  "base_tracks": [
+    {
+      "id": "scene_01_cam_tracked",
+      "src": "media/scene_01_opencv_tracked.mp4",
+      "in_sec": 1.0,
+      "out_sec": 9.0,
+      "timeline_start_sec": 0.0,
+      "camera_keyframes": {
+        "fps": 30,
+        "keyframes": [
+          {
+            "frame": 0,
+            "t_sec": 0.0,
+            "x": 0.0,
+            "y": 0.0,
+            "zoom": 1.0,
+            "rotation": 0.0,
+            "homography": [
+              [1.0, 0.0, 0.0],
+              [0.0, 1.0, 0.0],
+              [0.0, 0.0, 1.0]
+            ]
+          },
+          {
+            "frame": 60,
+            "t_sec": 2.0,
+            "x": 18.5,
+            "y": -6.0,
+            "zoom": 1.08,
+            "rotation": -0.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene_02_3d_hero_prop",
+      "src": "media/blender_glb_hero_clip.mp4",
+      "in_sec": 0.0,
+      "out_sec": 6.0,
+      "timeline_start_sec": 8.0,
+      "transition_in": {
+        "type": "fade",
+        "duration_sec": 0.5
+      }
+    }
+  ],
+  "pip_tracks": [
+    {
+      "id": "pip_broll_callout",
+      "src": "media/broll_detail.mp4",
+      "rect": {
+        "x": 1360,
+        "y": 120,
+        "w": 480,
+        "h": 270
+      },
+      "start_sec": 2.0,
+      "end_sec": 7.5,
+      "z_index": 15,
+      "blend_mode": "screen"
+    }
+  ],
+  "remotion_overlays": [
+    {
+      "id": "overlay_tracked_callout",
+      "entry_point": "remotion/src/index.ts",
+      "composition_id": "CameraLockedCallout",
+      "props": {
+        "headline": "Titanium Housing",
+        "sublabel": "Grade-5 CNC Milled",
+        "camera_keyframes": {
+          "fps": 30,
+          "keyframes": [
+            {
+              "frame": 0,
+              "t_sec": 0.0,
+              "x": 0.0,
+              "y": 0.0,
+              "zoom": 1.0,
+              "rotation": 0.0,
+              "homography": [
+                [1.0, 0.0, 0.0],
+                [0.0, 1.0, 0.0],
+                [0.0, 0.0, 1.0]
+              ]
+            },
+            {
+              "frame": 60,
+              "t_sec": 2.0,
+              "x": 18.5,
+              "y": -6.0,
+              "zoom": 1.08,
+              "rotation": -0.4
+            }
+          ]
+        }
+      },
+      "start_sec": 1.0,
+      "duration_sec": 4.0,
+      "z_index": 20,
+      "alpha_format": "prores4444"
+    },
+    {
+      "id": "overlay_lower_third",
+      "entry_point": "remotion/src/index.ts",
+      "composition_id": "LowerThird",
+      "props": {
+        "title": "Hybrid Pipeline",
+        "accent": "#00D4FF"
+      },
+      "start_sec": 8.5,
+      "duration_sec": 3.5,
+      "z_index": 30,
+      "alpha_format": "vp9_alpha"
+    }
+  ],
+  "audio": {
+    "master_audio": "media/master_mix_minus14lufs.wav",
+    "audio_offset_sec": -0.25
+  },
+  "post_fx": {
+    "enabled": false,
+    "ffmpeg_vf": null
+  }
+}

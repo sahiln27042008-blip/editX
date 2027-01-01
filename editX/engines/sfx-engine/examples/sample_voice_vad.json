@@ -1,0 +1,7 @@
+{
+  "segments": [
+    { "start_ms": 800, "end_ms": 2200 },
+    { "start_ms": 3200, "end_ms": 5400 },
+    { "start_ms": 6400, "end_ms": 9600 }
+  ]
+}

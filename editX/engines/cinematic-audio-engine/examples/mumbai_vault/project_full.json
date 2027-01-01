@@ -1,0 +1,244 @@
+{
+  "project": {
+    "name": "demo_30s_full",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration": 30.0,
+    "seed": 42,
+    "export_stems": true,
+    "export_mp3": true,
+    "mp3_bitrate": "192k"
+  },
+  "dialogue": {
+    "asset": "assets/narration_demo_30s.wav",
+    "gain_db": 0.0,
+    "highpass_hz": 75.0,
+    "compression": {
+      "enabled": true,
+      "threshold_db": -20.0,
+      "ratio": 2.1,
+      "attack_ms": 18.0,
+      "release_ms": 165.0,
+      "makeup_db": 1.5
+    },
+    "deesser": {
+      "enabled": true,
+      "freq_low_hz": 5500.0,
+      "freq_high_hz": 9500.0,
+      "threshold_db": -28.0,
+      "max_reduction_db": 4.0
+    },
+    "pauses": [
+      {
+        "source_time": 12.85,
+        "duration": 0.55,
+        "position": "before",
+        "label": "pause_before_transfer_amount"
+      },
+      {
+        "source_time": 20.65,
+        "duration": 1.35,
+        "position": "before",
+        "label": "reveal_silence_before_vault_twist"
+      }
+    ],
+    "sentences": [
+      {
+        "id": "sent_01_server",
+        "start": 0.0,
+        "end": 8.6,
+        "gain_db": 0.0
+      },
+      {
+        "id": "sent_02_transfer",
+        "start": 9.0,
+        "end": 18.8,
+        "gain_db": 0.3,
+        "music_overrides": {
+          "pulse": -19.5
+        }
+      },
+      {
+        "id": "sent_03_logs_nothing",
+        "start": 18.8,
+        "end": 21.3,
+        "gain_db": -1.2,
+        "music_overrides": {
+          "motif": null,
+          "pulse": null
+        }
+      },
+      {
+        "id": "sent_04_final_reveal",
+        "start": 22.8,
+        "end": 28.0,
+        "gain_db": -1.5
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene_01_server_room",
+      "start": 0.0,
+      "end": 9.0,
+      "ambience": {
+        "procedural": "server_room",
+        "gain_db": -26.0,
+        "transition": "hard_cut",
+        "stereo_width": 1.25,
+        "hum_hz": 50.0,
+        "seed": 101
+      },
+      "music": {
+        "drone": -20.0,
+        "pulse": null,
+        "motif": null,
+        "air_texture": -31.0
+      }
+    },
+    {
+      "id": "scene_02_rooftop_city",
+      "start": 9.0,
+      "end": 19.0,
+      "ambience": {
+        "procedural": "rooftop_wind",
+        "gain_db": -25.0,
+        "transition": "hard_cut",
+        "stereo_width": 1.35,
+        "seed": 202
+      },
+      "music": {
+        "drone": -21.0,
+        "pulse": -20.0,
+        "motif": -21.5,
+        "air_texture": -32.0
+      }
+    },
+    {
+      "id": "scene_03_office_reveal",
+      "start": 19.0,
+      "end": 30.0,
+      "ambience": {
+        "procedural": "office_ventilation",
+        "gain_db": -27.5,
+        "transition": "hard_cut",
+        "stereo_width": 1.2,
+        "hum_hz": 50.0,
+        "seed": 303
+      },
+      "music": {
+        "drone": -22.0,
+        "pulse": null,
+        "motif": -24.0,
+        "air_texture": -33.0
+      }
+    }
+  ],
+  "music_stems": {
+    "drone": { "procedural": "drone", "stereo_width": 1.28, "fade_in_ms": 450, "fade_out_ms": 500, "seed": 801 },
+    "pulse": { "procedural": "pulse", "stereo_width": 1.05, "fade_in_ms": 180, "fade_out_ms": 200, "seed": 802 },
+    "motif": { "procedural": "motif", "stereo_width": 1.22, "fade_in_ms": 300, "fade_out_ms": 350, "seed": 803 },
+    "air_texture": { "procedural": "air_texture", "stereo_width": 1.45, "fade_in_ms": 600, "fade_out_ms": 600, "seed": 804 }
+  },
+  "events": [
+    {
+      "type": "foley",
+      "procedural": "mechanical_move",
+      "time": 6.3,
+      "duration": 0.75,
+      "gain_db": -20.0,
+      "lowpass_hz": 4200.0,
+      "pan": -0.35,
+      "scene_id": "scene_01_server_room"
+    },
+    {
+      "type": "foley",
+      "procedural": "wind_sweep",
+      "time": 9.05,
+      "duration": 1.2,
+      "gain_db": -23.0,
+      "lowpass_hz": 2600.0,
+      "pan": 0.25,
+      "scene_id": "scene_02_rooftop_city"
+    },
+    {
+      "type": "foley",
+      "procedural": "relay_click",
+      "time": 11.4,
+      "gain_db": -16.0,
+      "lowpass_hz": 8500.0,
+      "transient_boost": 0.4,
+      "pan": 0.3,
+      "scene_id": "scene_02_rooftop_city"
+    },
+    {
+      "type": "foley",
+      "procedural": "switch_toggle",
+      "time": 12.6,
+      "gain_db": -19.0,
+      "lowpass_hz": 7800.0,
+      "pan": -0.25,
+      "scene_id": "scene_02_rooftop_city"
+    },
+    {
+      "type": "foley",
+      "procedural": "paper_slide",
+      "time": 19.1,
+      "duration": 0.45,
+      "gain_db": -18.0,
+      "lowpass_hz": 9000.0,
+      "pan": -0.4,
+      "scene_id": "scene_03_office_reveal"
+    },
+    {
+      "type": "music_dropout",
+      "time": 21.15,
+      "duration": 2.35,
+      "fade_ms": 40.0,
+      "keep_ambience": true
+    },
+    {
+      "type": "sub_bass",
+      "time": 21.9,
+      "duration": 5.8,
+      "frequency": 45.0,
+      "gain_db": -14.5,
+      "upper_harmonics": true,
+      "fade_ms": 300.0
+    },
+    {
+      "type": "foley",
+      "procedural": "soft_impact",
+      "time": 22.8,
+      "duration": 0.55,
+      "gain_db": -16.5,
+      "lowpass_hz": 1200.0,
+      "pan": 0.0,
+      "scene_id": "scene_03_office_reveal"
+    }
+  ],
+  "dynamic_eq": {
+    "enabled": true,
+    "freq_low_hz": 1500.0,
+    "freq_high_hz": 4500.0,
+    "max_attenuation_db": 3.5,
+    "attack_ms": 25.0,
+    "release_ms": 260.0,
+    "threshold_db": -34.0,
+    "apply_to_ambience": true
+  },
+  "mid_side": {
+    "enabled": true,
+    "dialogue_width": 0.0,
+    "sub_bass_width": 0.0,
+    "ambience_width": 1.25,
+    "music_width": 1.20,
+    "master_width": 1.0
+  },
+  "mastering": {
+    "enabled": true,
+    "target_lufs": -14.0,
+    "max_true_peak_dbtp": -1.0,
+    "preserve_dynamics": true
+  }
+}

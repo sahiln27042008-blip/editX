@@ -1,0 +1,17 @@
+{
+  "job_id": "job_522640783b31f7be",
+  "shards_merged": 176,
+  "total_videos": 176,
+  "total_atomic_segments": 5781,
+  "strips_saved": 5779,
+  "embedder_backends": [
+    "deterministic_hash_384"
+  ],
+  "gemini_models": [
+    "gemini-3.5-flash-lite"
+  ],
+  "sum_shard_cpu_sec": 32752.0,
+  "avg_dl_sec": 1.31,
+  "avg_proc_sec": 184.78,
+  "merge_sec": 173.35
+}
