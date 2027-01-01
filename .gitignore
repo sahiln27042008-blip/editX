@@ -23,6 +23,13 @@ lut-net-200k/
 *.db
 *.log
 checkpoints/
+*.mp4
+*.wav
+*.mp3
+*.jpg
+*.jpeg
+*.png
+*.npz
 .env
 .env.*
 *.env
