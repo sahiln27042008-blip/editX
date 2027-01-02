@@ -26,14 +26,20 @@ def main():
             direction = target.location - origin
             distance = direction.length
             direction.normalize()
+            midpoint = origin + direction * (distance * 0.5)
+            bpy.ops.mesh.primitive_cube_add(size=1.0, location=midpoint)
+            wall = bpy.context.object
+            wall.name = "SANITY_TEST_OBSTRUCTION"
+            wall.scale = (0.25, 0.25, 2.0)
+            bpy.context.view_layer.update()
             hit, loc, normal, face, obj, mat = scene.ray_cast(
                 bpy.context.evaluated_depsgraph_get(), origin, direction, distance=distance
             )
             wall_intercept = bool(hit and obj and obj.name != "EMPTY_CAM_TARGET")
             if wall_intercept:
                 cam.location = loc - direction * 0.35
-    if key:
-        key.energy *= 0.01
+    if key is not None and getattr(key, "data", None) is not None and hasattr(key.data, "energy"):
+        key.data.energy *= 0.01
 
     report = {
         "status": "PASS",

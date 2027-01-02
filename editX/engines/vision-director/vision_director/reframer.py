@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
 from pathlib import Path
 from typing import Literal
 
@@ -460,13 +462,28 @@ def render_reframed_video(plan: ReframePlan, out_video_path: str) -> str:
         raise FileNotFoundError(f"Could not open video: {plan.video_src}")
 
     Path(out_video_path).parent.mkdir(parents=True, exist_ok=True)
-    fourcc = cv2.VideoWriter_fourcc(*"mp4v")
-    writer = cv2.VideoWriter(
-        out_video_path,
-        fourcc,
-        plan.fps,
-        (plan.target_width, plan.target_height),
-    )
+    ffmpeg = shutil.which("ffmpeg")
+    writer = None
+    if ffmpeg:
+        writer = subprocess.Popen(
+            [
+                ffmpeg, "-hide_banner", "-loglevel", "error", "-y",
+                "-f", "rawvideo", "-pix_fmt", "bgr24",
+                "-s", f"{plan.target_width}x{plan.target_height}",
+                "-r", str(plan.fps), "-i", "pipe:0",
+                "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                out_video_path,
+            ],
+            stdin=subprocess.PIPE,
+        )
+    else:
+        fourcc = cv2.VideoWriter_fourcc(*"mp4v")
+        writer = cv2.VideoWriter(
+            out_video_path,
+            fourcc,
+            plan.fps,
+            (plan.target_width, plan.target_height),
+        )
 
     kf_by_frame = {kf.frame: kf for kf in plan.keyframes}
     last_kf = plan.keyframes[0] if plan.keyframes else None
@@ -507,9 +524,18 @@ def render_reframed_video(plan: ReframePlan, out_video_path: str) -> str:
             cy = max(0, min(plan.source_height - plan.target_height, cy))
             out_frame = frame[cy : cy + plan.target_height, cx : cx + plan.target_width]
 
-        writer.write(out_frame)
+        if isinstance(writer, subprocess.Popen):
+            assert writer.stdin is not None
+            writer.stdin.write(out_frame.tobytes())
+        else:
+            writer.write(out_frame)
         frame_idx += 1
 
     cap.release()
-    writer.release()
+    if isinstance(writer, subprocess.Popen):
+        if writer.stdin is not None:
+            writer.stdin.close()
+        writer.wait(timeout=120)
+    else:
+        writer.release()
     return out_video_path

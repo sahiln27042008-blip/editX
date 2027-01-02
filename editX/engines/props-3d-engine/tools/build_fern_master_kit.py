@@ -198,7 +198,8 @@ def make_room(name, idx):
     floor.data.materials.append(floor_mat)
     for obj in (floor,):
         col.objects.link(obj)
-        bpy.context.scene.collection.objects.unlink(obj)
+        if obj.name in bpy.context.scene.collection.objects:
+            bpy.context.scene.collection.objects.unlink(obj)
     anchors = (
         ("ANCHOR_CENTER", (0,0,0)),
         ("ANCHOR_DESK", (-0.3,-0.1,0)),
@@ -229,14 +230,24 @@ def make_room(name, idx):
         c.objects.unlink(rim)
     col.objects.link(rim)
     if name == "ROOM_interrogation_desk":
-        add_cube("DESK", (0,-0.15,0.75), (1.5,0.55,0.12), floor_mat)
-        add_cube("CHAIR", (-0.5,-1.0,0.55), (0.38,0.38,0.55), floor_mat)
+        desk = add_cube("DESK", (0,-0.15,0.75), (1.5,0.55,0.12), floor_mat)
+        chair = add_cube("CHAIR", (-0.5,-1.0,0.55), (0.38,0.38,0.55), floor_mat)
+        for obj in (desk, chair):
+            for users_col in list(obj.users_collection):
+                users_col.objects.unlink(obj)
+            col.objects.link(obj)
     elif name == "ROOM_server_corridor":
         for side in (-1,1):
             for i in range(5):
-                add_cube(f"RACK_{side}_{i}", (side*(2.2+i*0.02), i*1.5-3,1.2), (0.35,0.65,1.2), floor_mat)
+                rack = add_cube(f"RACK_{side}_{i}", (side*(2.2+i*0.02), i*1.5-3,1.2), (0.35,0.65,1.2), floor_mat)
+                for users_col in list(rack.users_collection):
+                    users_col.objects.unlink(rack)
+                col.objects.link(rack)
     elif name == "ROOM_evidence_board":
-        add_cube("EVIDENCE_BOARD", (0,2.0,1.7), (2.0,0.05,1.2), floor_mat)
+        board = add_cube("EVIDENCE_BOARD", (0,2.0,1.7), (2.0,0.05,1.2), floor_mat)
+        for users_col in list(board.users_collection):
+            users_col.objects.unlink(board)
+        col.objects.link(board)
     return col
 
 
@@ -272,9 +283,10 @@ def main():
     for i, room_name in enumerate(ROOMS):
         image = bpy.data.images.new(f"LIGHTMAP_{room_name}", width=1024, height=1024, alpha=True)
         image.generated_color = (0.018, 0.020, 0.024, 1.0)
-        image.pack(as_png=True)
+        image.pack()
 
-    scene.render.bake.use_pass_ao = True
+    if hasattr(scene.render.bake, "use_pass_ao"):
+        scene.render.bake.use_pass_ao = True
     scene.render.bake.margin = 8
 
     argv = sys.argv

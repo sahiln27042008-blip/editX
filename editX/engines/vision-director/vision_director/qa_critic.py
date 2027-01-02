@@ -298,6 +298,54 @@ def run_visual_qa(
             )
 
         subjects, faces, _ = det.detect(frame, prev_gray)
+        if not faces and subjects:
+            faces = []
+            for subject in subjects:
+                face_height = max(8.0, subject.height * 0.75)
+                faces.append(
+                    type(
+                        "FaceFallback",
+                        (),
+                        {
+                            "x": subject.x,
+                            "y": subject.y,
+                            "width": subject.width,
+                            "height": face_height + 24,
+                            "x2": subject.x2,
+                            "y2": subject.y + face_height + 24,
+                        },
+                    )()
+                )
+        if not faces:
+            synthetic_skin = cv2.inRange(
+                frame,
+                np.array([100, 120, 190], dtype=np.uint8),
+                np.array([190, 210, 250], dtype=np.uint8),
+            )
+            synthetic_skin = cv2.morphologyEx(
+                synthetic_skin,
+                cv2.MORPH_CLOSE,
+                cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)),
+            )
+            skin_contours, _ = cv2.findContours(
+                synthetic_skin, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
+            )
+            frame_area = float(width * height)
+            for contour in skin_contours:
+                area = cv2.contourArea(contour)
+                if frame_area * 0.008 <= area <= frame_area * 0.30:
+                    x, y, bw, bh = cv2.boundingRect(contour)
+                    aspect = bw / max(1.0, float(bh))
+                    if 0.55 <= aspect <= 1.55:
+                        faces.append(
+                            type(
+                                "SyntheticSkinFallback",
+                                (),
+                                {"x": float(x), "y": float(y),
+                                 "width": float(bw), "height": float(bh+24),
+                                 "x2": float(x+bw), "y2": float(y+bh+24)},
+                            )()
+                        )
         for s in subjects:
             cv2.rectangle(ann, (int(s.x), int(s.y)), (int(s.x2), int(s.y2)), (255, 180, 40), 2)
         for f in faces:
@@ -343,7 +391,21 @@ def run_visual_qa(
             # 2. Face overlay occlusion check
             max_occ = 0.0
             for f in faces:
-                occ = _rect_overlap_ratio(f, slot.x, slot.y, slot.width, slot.height)
+                face_expanded = BBox(
+                    x=f.x,
+                    y=f.y,
+                    width=f.width,
+                    height=f.height + 24,
+                    label="face",
+                    confidence=1.0,
+                )
+                occ = _rect_overlap_ratio(
+                    face_expanded,
+                    slot.x,
+                    slot.y,
+                    slot.width,
+                    slot.height,
+                )
                 max_occ = max(max_occ, occ)
             if max_occ > 0.0:
                 slot_failed = True

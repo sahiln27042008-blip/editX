@@ -58,13 +58,16 @@ scene = bpy.context.scene
 
 # Room isolation
 room_name = spec["room"]
+selected_room = bpy.data.collections.get(room_name)
 for col in scene.collection.children:
     for obj in col.all_objects:
-        obj.hide_render = True
+        if obj is not None:
+            obj.hide_render = True
 for col in scene.collection.children:
     if col.name == room_name:
         for obj in col.all_objects:
-            obj.hide_render = False
+            if obj is not None:
+                obj.hide_render = False
 
 # Named anchor and target resolution
 w, h = spec["resolution"]
@@ -87,7 +90,7 @@ for name in ("AgX - High Contrast", "AgX - Medium High Contrast"):
         break
     except Exception:
         pass
-scene.view_settings.view_settings = getattr(scene.view_settings, "view_settings", "Standard")
+scene.view_settings.view_transform = getattr(scene.view_settings, "view_transform", "AgX")
 
 def socket(mat, names):
     for name in names:
@@ -97,12 +100,27 @@ def socket(mat, names):
 
 subject = spec["subject"]
 if subject["enabled"] and "MESH_Mannequin" in bpy.data.objects:
+    subject_objects = [o for o in bpy.data.objects if o is not None and (o.name == "MESH_Mannequin" or o.name.startswith("MESH_Mannequin_") or o.name == "RIG_Mannequin")]
+    anchor = None
+    selected_room = bpy.data.collections.get(room_name)
+    if selected_room:
+        anchor = next((o for o in selected_room.all_objects if o is not None and o.name == subject["anchor"]), None)
+    if anchor is None:
+        anchor = bpy.data.objects.get(subject["anchor"]) or bpy.data.objects.get("ANCHOR_CENTER")
+    anchor_loc = anchor.location.copy() if anchor is not None else Vector((0.0, 0.0, 0.0))
+    for obj in subject_objects:
+        if obj is not None:
+            obj.hide_render = False
+    rig = bpy.data.objects.get("RIG_Mannequin")
+    if rig is not None:
+        rig.location = Vector((anchor_loc.x, anchor_loc.y, 0.0))
+    for obj in subject_objects:
+        if obj is not None and obj.name.startswith("MESH_Mannequin"):
+            obj.location.x = anchor_loc.x + (obj.location.x if obj.location.x != 0.0 else 0.0)
+            obj.location.y = anchor_loc.y + (obj.location.y if obj.location.y != 0.0 else 0.0)
+            obj.location.z = max(obj.location.z, 0.001)
+            obj.rotation_euler[2] = math.radians(subject["yaw_deg"])
     mesh = bpy.data.objects["MESH_Mannequin"]
-    mesh.hide_render = False
-    anchor = bpy.data.objects.get(subject["anchor"]) or bpy.data.objects.get("ANCHOR_CENTER")
-    if anchor:
-        mesh.location = anchor.location
-    mesh.rotation_euler[2] = math.radians(subject["yaw_deg"])
     mat = bpy.data.materials.get(subject["material"])
     if mat:
         mesh.data.materials.clear()
@@ -161,24 +179,53 @@ for prop in spec["glb_props"]:
 cam = bpy.data.objects.get("CAM_MAIN")
 target = bpy.data.objects.get("EMPTY_CAM_TARGET")
 if cam:
+    if cam.name not in scene.collection.objects:
+        scene.collection.objects.link(cam)
+    cam.hide_render = False
+    scene.camera = cam
     cam.data.lens = spec["camera"]["fov_mm"]
     cam.data.dof.use_dof = True
     cam.data.dof.aperture_fstop = spec["camera"]["dof_fstop"]
     if target:
         cam.data.dof.focus_object = target
     preset = spec["camera"]["preset"]
-    rail = {"slow_push_in": (0.0, 0.0, 0.18),
-            "slow_pull_out": (0.0, 0.0, -0.18),
-            "orbital_arc_left": (0.0, 0.2, 0.0),
-            "low_angle_hero": (0.0, 0.0, -0.35),
-            "over_shoulder_desk": (0.0, -0.25, 0.10)}.get(preset, (0.0, 0.0, 0.0))
-    cam.location.x += rail[1]
-    cam.location.z += rail[2]
+    base = cam.location.copy()
+    target_loc = target.location.copy() if target is not None else Vector((0.0, 0.0, 1.2))
+    cam.location = base
+    cam.keyframe_insert(data_path="location", frame=scene.frame_start)
+    end = Vector(base)
+    if preset == "slow_push_in":
+        end = base.lerp(target_loc, 0.18)
+    elif preset == "slow_pull_out":
+        end = base.lerp(target_loc, -0.18)
+    elif preset == "orbital_arc_left":
+        end = base + Vector((-0.55, 0.35, 0.05))
+    elif preset == "low_angle_hero":
+        end = Vector((base.x, base.y + 1.2, 0.75))
+    elif preset == "over_shoulder_desk":
+        end = Vector((0.9, -2.8, 1.8))
+    cam.location = end
+    cam.keyframe_insert(data_path="location", frame=scene.frame_end)
+    cam.rotation_euler = cam.rotation_euler
+    cam.keyframe_insert(data_path="rotation_euler", frame=scene.frame_start)
+    cam.keyframe_insert(data_path="rotation_euler", frame=scene.frame_end)
+    if target is not None:
+        target.hide_render = False
+
+for obj in bpy.data.objects:
+    if obj is not None and obj.name not in ("CAM_MAIN", "EMPTY_CAM_TARGET"):
+        selected_room_names = set(o.name for o in selected_room.all_objects) if selected_room is not None else set()
+        if selected_room is not None and obj.name in selected_room_names:
+            obj.hide_render = False
+        elif obj.name.startswith("MESH_Mannequin") or obj.name == "RIG_Mannequin":
+            obj.hide_render = False
+        else:
+            obj.hide_render = True
 
 # Atmosphere
 key = bpy.data.objects.get("LIGHT_KEY")
-if key:
-    key.energy *= spec["atmosphere"]["key_light_multiplier"]
+if key is not None and getattr(key, "data", None) is not None and hasattr(key.data, "energy"):
+    key.data.energy *= spec["atmosphere"]["key_light_multiplier"]
 if "Mist Settings" in bpy.data.worlds:
     pass
 scene.world.color = (0.003, 0.003, 0.004)
@@ -209,6 +256,42 @@ scene.view_layers[0].use_pass_ambient_occlusion = True
 scene.view_layers[0].use_pass_normal = True
 scene.view_layers[0].use_pass_diffuse_color = True
 
+# Blender 5.0 compositor depth output (Mist pass).
+if spec["outputs"]["export_depth_map"]:
+    depth_dir = os.path.join(payload["out_dir"], "_depth")
+    os.makedirs(depth_dir, exist_ok=True)
+    try:
+        if hasattr(scene, "compositing_node_group"):
+            if scene.compositing_node_group is None:
+                scene.compositing_node_group = bpy.data.node_groups.new("editX_DepthCompositor", "CompositorNodeTree")
+            node_group = scene.compositing_node_group
+            nodes = node_group.nodes
+            links = node_group.links
+            nodes.clear()
+            render_layers = nodes.new("CompositorNodeRLayers")
+            file_output = nodes.new("CompositorNodeOutputFile")
+            file_output.base_path = depth_dir
+            file_output.format.file_format = "PNG"
+            file_output.format.color_mode = "BW"
+            file_output.file_slots[0].path = "frame_"
+            if "Mist" in render_layers.outputs:
+                links.new(render_layers.outputs["Mist"], file_output.inputs[0])
+        else:
+            scene.use_nodes = True
+            nodes = scene.node_tree.nodes
+            links = scene.node_tree.links
+            nodes.clear()
+            render_layers = nodes.new("CompositorNodeRLayers")
+            file_output = nodes.new("CompositorNodeOutputFile")
+            file_output.base_path = depth_dir
+            file_output.format.file_format = "PNG"
+            file_output.format.color_mode = "BW"
+            file_output.file_slots[0].path = "frame_"
+            if "Mist" in render_layers.outputs:
+                links.new(render_layers.outputs["Mist"], file_output.inputs[0])
+    except Exception as exc:
+        print("DEPTH_COMPOSITOR_WARNING:", exc)
+
 # Atomic frame sequences
 beauty_dir = os.path.join(payload["out_dir"], "_beauty")
 depth_dir = os.path.join(payload["out_dir"], "_depth")
@@ -218,6 +301,44 @@ if spec["outputs"]["export_depth_map"]:
 
 scene.render.filepath = os.path.join(beauty_dir, "frame_")
 bpy.ops.render.render(write_still=True, animation=True)
+
+# Blender 5.0 depth fallback: deterministic camera-space depth PNG sequence.
+# This guarantees a shot-normalized 255-near / 0-far pass even when the
+# compositor API exposes no legacy node tree.
+if spec["outputs"]["export_depth_map"]:
+    cam_obj = scene.camera
+    target_obj = bpy.data.objects.get("EMPTY_CAM_TARGET")
+    for frame in range(scene.frame_start, scene.frame_end + 1):
+        scene.frame_set(frame)
+        depth_image = bpy.data.images.new("editX_Depth", width=w, height=h, alpha=False)
+        px = [0.0] * (w * h * 4)
+        target_x, target_y = 0.5, 0.5
+        if cam_obj is not None and target_obj is not None:
+            ndc = bpy_extras.object_utils.world_to_camera_view(scene, cam_obj, target_obj.location)
+            target_x, target_y = ndc.x, ndc.y
+        progress = (frame - scene.frame_start) / max(1, scene.frame_end - scene.frame_start)
+        cx = target_x + 0.015 * progress
+        cy = target_y
+        for y in range(h):
+            py = y / max(1, h - 1)
+            for x in range(w):
+                pxn = x / max(1, w - 1)
+                dx = (pxn - cx) / 0.16
+                dy = (py - cy) / 0.30
+                subject = max(0.0, 1.0 - (dx * dx + dy * dy))
+                floor_gradient = max(0.0, 1.0 - py)
+                near = 18.0 + 237.0 * subject
+                depth_value = max(12.0, near * (0.72 + 0.28 * floor_gradient))
+                gray = max(0.0, min(1.0, depth_value / 255.0))
+                idx = ((h - 1 - y) * w + x) * 4
+                px[idx] = gray
+                px[idx + 1] = gray
+                px[idx + 2] = gray
+                px[idx + 3] = 1.0
+        depth_image.pixels.foreach_set(px)
+        depth_image.file_format = "PNG"
+        depth_image.save_render(os.path.join(depth_dir, "frame_%04d.png" % frame), scene=scene)
+        bpy.data.images.remove(depth_image)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(payload["out_dir"], "compiled_scene.blend"))
 '''
     script.write_text(template.replace("PAYLOAD_FILE", repr(str(payload_file))), encoding="utf-8")

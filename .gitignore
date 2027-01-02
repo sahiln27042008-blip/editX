@@ -33,3 +33,4 @@ checkpoints/
 .env
 .env.*
 *.env
+tools/blender_bin/

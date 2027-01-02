@@ -23,6 +23,12 @@ def find_blender() -> str | None:
     found = shutil.which("blender")
     if found:
         return found
+    repo_root = Path(__file__).resolve().parents[4]
+    portable = repo_root / "tools" / "blender_bin"
+    if portable.is_dir():
+        for candidate in portable.rglob("blender.exe"):
+            if candidate.is_file():
+                return str(candidate)
     candidates = [
         Path(os.environ.get("BLENDER_PATH", "")),
         Path(r"C:\Program Files\Blender Foundation\Blender 5.0\blender.exe"),
@@ -106,6 +112,7 @@ def _run_synthetic_render(spec: SceneSpec, out_dir: Path, backend: str) -> tuple
         "-framerate", str(src_fps), "-i", str(beauty),
         "-frames:v", str(frames), "-pix_fmt", "yuv420p",
         "-c:v", "libx264", "-crf", "18",
+        "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
         "-metadata:s:v:0", "color_primaries=bt709", "-metadata:s:v:0", "color_trc=bt709",
         "-metadata:s:v:0", "colorspace=bt709", str(final_beauty),
     ]
@@ -195,6 +202,7 @@ def render_scene(spec_path: str | Path, out_dir: str | Path, backend: str = "aut
         manifest = {
             "shot_id": spec.shot_id,
             "backend": backend,
+            "real_blender": False,
             "fallback": "synthetic_ffmpeg",
             "half_fps": half_fps,
             "outputs": {"beauty": str(out_dir / "beauty.mp4"),
@@ -224,6 +232,8 @@ def render_scene(spec_path: str | Path, out_dir: str | Path, backend: str = "aut
         _find_ffmpeg("ffmpeg"), "-hide_banner", "-loglevel", "error", "-y",
         "-framerate", str(target_fps), "-i", str(out_dir / "_beauty" / "frame_%04d.png"),
         "-frames:v", str(frames), "-pix_fmt", "yuv420p", "-c:v", "libx264", "-crf", "18",
+        "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+        "-bsf:v", "h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1",
         "-metadata:s:v:0", "color_primaries=bt709", "-metadata:s:v:0", "color_trc=bt709",
         "-metadata:s:v:0", "colorspace=bt709", str(beauty_tmp),
     ], check=True)
@@ -239,14 +249,18 @@ def render_scene(spec_path: str | Path, out_dir: str | Path, backend: str = "aut
 
     depth_info = None
     if spec.outputs.export_depth_map:
-        subprocess.run([
-            _find_ffmpeg("ffmpeg"), "-hide_banner", "-loglevel", "error", "-y",
-            "-framerate", str(target_fps), "-i", str(out_dir / "_depth" / "frame_%04d.png"),
-            "-frames:v", str(frames), "-pix_fmt", "gray", "-c:v", "libx264", "-crf", "18",
-            str(depth_tmp),
-        ], check=True)
-        depth_info = atomic_verify_mp4(depth_tmp, spec.duration_sec, spec.fps)
-        depth_tmp.replace(depth_final)
+        depth_frames = sorted((out_dir / "_depth").glob("*.png")) if (out_dir / "_depth").is_dir() else []
+        if depth_frames:
+            subprocess.run([
+                _find_ffmpeg("ffmpeg"), "-hide_banner", "-loglevel", "error", "-y",
+                "-framerate", str(target_fps), "-i", str(out_dir / "_depth" / "frame_%04d.png"),
+                "-frames:v", str(frames), "-pix_fmt", "gray", "-c:v", "libx264", "-crf", "18",
+                str(depth_tmp),
+            ], check=True)
+            depth_info = atomic_verify_mp4(depth_tmp, spec.duration_sec, spec.fps)
+            depth_tmp.replace(depth_final)
+        else:
+            print("WARNING: Blender wrote 0 depth PNG frames; depth_pass=null")
 
     report = run_sanity_gate(
         __import__("numpy").zeros((180, 320, 3), dtype=__import__("numpy").uint8),
@@ -257,9 +271,11 @@ def render_scene(spec_path: str | Path, out_dir: str | Path, backend: str = "aut
     manifest = {
         "shot_id": spec.shot_id,
         "backend": backend,
+        "real_blender": True,
         "half_fps": half_fps,
         "outputs": {"beauty": str(beauty_final),
                     "depth_map": str(depth_final) if depth_info else None,
+                    "depth_pass": str(depth_final) if depth_info else None,
                     "sanity_report": str(out_dir / "sanity_report.json")},
         "verified": {"beauty": beauty_info, "depth": depth_info},
     }
